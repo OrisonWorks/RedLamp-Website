@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { SITE_CONFIG } from '../config'
 
-const Navbar = () => {
+const Navbar = ({ onBook }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -44,16 +44,19 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
-          <a 
-            href="#services"
+          <button
+            type="button"
+            onClick={onBook}
             className="px-5 py-2 bg-redlamp-red hover:bg-redlamp-orange text-white text-sm font-bold rounded-lg transition-all"
           >
             Book Now
-          </a>
+          </button>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button 
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           className="md:hidden text-redlamp-light"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -81,13 +84,13 @@ const Navbar = () => {
                   {link.name}
                 </a>
               ))}
-              <a 
-                href="#services"
-                onClick={() => setIsMobileMenuOpen(false)}
+              <button
+                type="button"
+                onClick={() => { setIsMobileMenuOpen(false); onBook() }}
                 className="w-full py-3 bg-redlamp-red text-center text-white font-bold rounded-lg"
               >
                 Book Now
-              </a>
+              </button>
             </div>
           </motion.div>
         )}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react'
+import { SITE_CONFIG, availableDaysText } from '../config'
 
 const Calendar = ({ selectedDate, onSelect, onClose }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date())
@@ -13,10 +14,7 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
     return new Date(year, month, 1).getDay()
   }
 
-  const isWeekend = (date) => {
-    const day = date.getDay()
-    return day === 0 || day === 6 // Sunday or Saturday
-  }
+  const isWeekend = (date) => SITE_CONFIG.booking.availableDays.includes(date.getDay())
 
   const isPastDate = (date) => {
     const today = new Date()
@@ -60,7 +58,7 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
       <div
         key={day}
         className={`text-center text-xs font-medium py-2 ${
-          index === 0 || index === 6 ? 'text-redlamp-red' : 'text-redlamp-light/50'
+          SITE_CONFIG.booking.availableDays.includes(index) ? 'text-redlamp-red' : 'text-redlamp-light/50'
         }`}
       >
         {day}
@@ -83,6 +81,7 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
 
       days.push(
         <button
+          type="button"
           key={day}
           onClick={() => handleDateClick(date)}
           disabled={isDisabled}
@@ -123,6 +122,8 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <button
+            type="button"
+            aria-label="Previous month"
             onClick={handlePrevMonth}
             className="p-2 hover:bg-redlamp-red/10 rounded-lg transition-colors text-redlamp-light/60 hover:text-redlamp-red"
           >
@@ -135,6 +136,8 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
             </span>
           </div>
           <button
+            type="button"
+            aria-label="Next month"
             onClick={handleNextMonth}
             className="p-2 hover:bg-redlamp-red/10 rounded-lg transition-colors text-redlamp-light/60 hover:text-redlamp-red"
           >
@@ -152,7 +155,7 @@ const Calendar = ({ selectedDate, onSelect, onClose }) => {
           <div className="flex items-center gap-4 text-xs text-redlamp-light/50">
             <div className="flex items-center gap-1">
               <div className="w-3 h-3 rounded bg-redlamp-red/20" />
-              <span>Available (Sat/Sun)</span>
+              <span>Available ({availableDaysText()})</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="w-3 h-3 rounded bg-redlamp-light/10" />
