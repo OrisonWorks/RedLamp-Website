@@ -1,11 +1,9 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import BookingForm from './BookingForm'
 import { SITE_CONFIG } from '../config'
 
-const Hero = () => {
-  const [isBookingOpen, setIsBookingOpen] = useState(false)
+const Hero = ({ onBook }) => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Background gradient */}
@@ -23,7 +21,9 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
         >
           <img 
-            src={`${import.meta.env.BASE_URL}redlamp-logo.png`} 
+            src={`${import.meta.env.BASE_URL}redlamp-logo.webp`}
+            width={192}
+            height={192} 
             alt={`${SITE_CONFIG.name} Logo`} 
             className="w-48 h-48 mx-auto mb-8 object-contain mix-blend-screen"
           />
@@ -63,7 +63,8 @@ const Hero = () => {
           className="flex flex-col items-center gap-8"
         >
           <button
-            onClick={() => setIsBookingOpen(true)}
+            type="button"
+            onClick={onBook}
             className="px-8 py-4 bg-redlamp-red hover:bg-redlamp-orange text-white font-bold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-redlamp-red/30"
           >
             Book a Session
@@ -77,8 +78,6 @@ const Hero = () => {
           </a>
         </motion.div>
       </div>
-      
-      <BookingForm isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
     </section>
   )
 }

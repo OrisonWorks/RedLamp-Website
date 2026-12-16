@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Calendar, Clock, Music, User, CheckCircle, ExternalLink, Mail, Phone } from 'lucide-react'
 import CustomCalendar from './Calendar'
-import { SITE_CONFIG } from '../config'
+import { SITE_CONFIG, availableDaysText } from '../config'
 
 const BookingForm = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
@@ -29,8 +29,10 @@ const BookingForm = ({ isOpen, onClose }) => {
 
   const validateTime = (time) => {
     if (!time) return false
-    const [hours] = time.split(':').map(Number)
-    return hours >= SITE_CONFIG.booking.hours.start && hours <= SITE_CONFIG.booking.hours.end
+    const [hours, minutes] = time.split(':').map(Number)
+    const total = hours * 60 + minutes
+    const { start, end } = SITE_CONFIG.booking.hours
+    return total >= start * 60 && total <= end * 60
   }
 
   const handleSubmit = (e) => {
@@ -47,7 +49,7 @@ const BookingForm = ({ isOpen, onClose }) => {
     if (!formData.date) {
       newErrors.date = 'Date is required'
     } else if (!validateDate(formData.date)) {
-      newErrors.date = `Booking is only available on ${SITE_CONFIG.booking.availableDays.includes(0) ? 'Sundays' : ''} ${SITE_CONFIG.booking.availableDays.includes(6) ? 'and Saturdays' : ''}`.trim()
+      newErrors.date = `Booking is only available on ${availableDaysText()}`
     }
 
     if (!formData.time) {
@@ -169,6 +171,8 @@ I agree to the ${SITE_CONFIG.name} terms and conditions.
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-3xl font-bold text-redlamp-red">Book a Session</h2>
             <button
+              type="button"
+              aria-label="Close"
               onClick={onClose}
               className="text-redlamp-light/60 hover:text-redlamp-red transition-colors"
             >
@@ -210,6 +214,7 @@ I agree to the ${SITE_CONFIG.name} terms and conditions.
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleReset}
                   className="w-full py-4 bg-redlamp-red hover:bg-redlamp-orange text-white font-bold rounded-lg transition-all"
                 >
@@ -266,7 +271,7 @@ I agree to the ${SITE_CONFIG.name} terms and conditions.
                 <p className="text-red-500 text-sm mt-1">{errors.date}</p>
               )}
               <p className="text-redlamp-light/50 text-xs mt-1">
-                * Only available on Saturdays and Sundays
+                * Only available on {availableDaysText()}
               </p>
               <AnimatePresence>
                 {showCalendar && (
