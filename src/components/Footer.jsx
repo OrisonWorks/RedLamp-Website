@@ -1,5 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+import { Youtube, Instagram } from 'lucide-react'
 import { SITE_CONFIG } from '../config'
 
 const Footer = () => {
@@ -19,6 +20,26 @@ const Footer = () => {
             <p className="text-redlamp-light/60 leading-relaxed">
               {SITE_CONFIG.tagline}
             </p>
+            <div className="flex gap-4 mt-4">
+              <a
+                href={SITE_CONFIG.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Redlamp Sessions on YouTube"
+                className="text-redlamp-light/60 hover:text-redlamp-red transition-colors duration-300"
+              >
+                <Youtube className="w-6 h-6" />
+              </a>
+              <a
+                href={SITE_CONFIG.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Redlamp on Instagram"
+                className="text-redlamp-light/60 hover:text-redlamp-red transition-colors duration-300"
+              >
+                <Instagram className="w-6 h-6" />
+              </a>
+            </div>
           </motion.div>
 
           <motion.div
@@ -37,11 +58,6 @@ const Footer = () => {
               <li>
                 <a href="#services" className="text-redlamp-light/60 hover:text-redlamp-red transition-colors duration-300">
                   Services
-                </a>
-              </li>
-              <li>
-                <a href="#showcase" className="text-redlamp-light/60 hover:text-redlamp-red transition-colors duration-300">
-                  Showcase
                 </a>
               </li>
               <li>

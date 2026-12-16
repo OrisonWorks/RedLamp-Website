@@ -18,7 +18,6 @@ const Navbar = ({ onBook }) => {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Showcase', href: '#showcase' },
     { name: 'Framework', href: '#framework' },
   ]
 
